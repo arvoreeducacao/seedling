@@ -56,13 +56,14 @@ export function serviceOutcome(input: {
   status: string;
   startedAt: Date | null;
   endedAt: Date | null;
-  attempts: { hiddenPassed: number | null; hiddenTotal: number | null }[];
+  attempts: { submittedAt: Date | null; hiddenPassed: number | null; hiddenTotal: number | null }[];
   evaluations: Record<string, number>[];
 }): ServiceOutcome {
   if (input.status === "cancelled") return { status: "failed", reason: "a entrevista foi cancelada" };
   if (input.status !== "submitted" && input.status !== "expired") return { status: "pending" };
-  const graded = input.attempts.filter((a) => a.hiddenTotal !== null && a.hiddenTotal > 0);
   if (input.status === "expired" && !input.startedAt) return { status: "pending" };
+  if (input.attempts.some((a) => a.submittedAt && a.hiddenTotal === null)) return { status: "pending" };
+  const graded = input.attempts.filter((a) => a.hiddenTotal !== null && a.hiddenTotal > 0);
   const passed = graded.reduce((sum, a) => sum + (a.hiddenPassed ?? 0), 0);
   const total = graded.reduce((sum, a) => sum + (a.hiddenTotal ?? 0), 0);
   const perCriterion = criteria
@@ -75,7 +76,7 @@ export function serviceOutcome(input: {
   let score: number;
   if (evaluated.length) score = round1((evaluated.reduce((a, b) => a + b, 0) / evaluated.length) * 2.5);
   else if (total > 0) score = round1((passed / total) * 10);
-  else return { status: "failed", reason: "a entrevista terminou sem testes nem avaliação" };
+  else return { status: "pending" };
   const summary = [
     total > 0 ? `${passed} de ${total} testes escondidos passaram` : null,
     evaluated.length ? `avaliação do time com nota ${decimal(score)}` : "ainda sem avaliação do time",

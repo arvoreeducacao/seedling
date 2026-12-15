@@ -79,8 +79,8 @@ describe("service outcome", () => {
         ...base,
         status: "submitted",
         attempts: [
-          { hiddenPassed: 5, hiddenTotal: 5 },
-          { hiddenPassed: 1, hiddenTotal: 3 },
+          { submittedAt: new Date(1), hiddenPassed: 5, hiddenTotal: 5 },
+          { submittedAt: new Date(1), hiddenPassed: 1, hiddenTotal: 3 },
         ],
       }),
     ).toEqual({
@@ -100,7 +100,7 @@ describe("service outcome", () => {
     const outcome = service.serviceOutcome({
       ...base,
       status: "submitted",
-      attempts: [{ hiddenPassed: 2, hiddenTotal: 4 }],
+      attempts: [{ submittedAt: new Date(1), hiddenPassed: 2, hiddenTotal: 4 }],
       evaluations: [
         { dado: 4, ia: 3, codigo: 3, defesa: 2 },
         { dado: 4, ia: 4, codigo: 3, defesa: 2 },
@@ -118,13 +118,17 @@ describe("service outcome", () => {
     });
   });
 
-  it("fails a cancelled session and one without any grade", () => {
+  it("fails a cancelled session", () => {
     expect(service.serviceOutcome({ ...base, status: "cancelled", attempts: [] })).toEqual({
       status: "failed",
       reason: "a entrevista foi cancelada",
     });
-    expect(service.serviceOutcome({ ...base, status: "submitted", attempts: [{ hiddenPassed: null, hiddenTotal: null }] })).toMatchObject({
-      status: "failed",
-    });
+  });
+
+  it("waits while the hidden tests of a submitted session are still running", () => {
+    expect(
+      service.serviceOutcome({ ...base, status: "submitted", attempts: [{ submittedAt: new Date(1), hiddenPassed: null, hiddenTotal: null }] }),
+    ).toEqual({ status: "pending" });
+    expect(service.serviceOutcome({ ...base, status: "submitted", attempts: [] })).toEqual({ status: "pending" });
   });
 });
