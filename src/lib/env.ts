@@ -73,6 +73,7 @@ export const env = {
     maxEffort: parseEffort(process.env.SEEDLING_AI_MAX_EFFORT, "high"),
     maxInflight: positive(process.env.SEEDLING_AI_MAX_INFLIGHT, Math.max(4, 2 * positive(process.env.SEEDLING_MAX_AGENTS, 4))),
   },
+  serviceKey: process.env.SEEDLING_SERVICE_KEY ?? "",
   smtpUrl: process.env.SMTP_URL ?? "",
   mailFrom: process.env.SEEDLING_MAIL_FROM ?? "Seedling <no-reply@localhost>",
   sandbox: {

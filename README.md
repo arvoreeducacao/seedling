@@ -132,6 +132,7 @@ Seedling reads everything from environment variables. Only `BETTER_AUTH_SECRET` 
 | `DATABASE_URL` | `file:<data dir>/seedling.db` | libSQL URL. A local SQLite file by default; a remote libSQL server also works. |
 | `DATABASE_AUTH_TOKEN` | | Token for a remote libSQL database. |
 | `NEXT_PUBLIC_SEEDLING_TIMEZONE` | runtime default | IANA time zone for dates, for example `America/New_York`. Read at build time. |
+| `SEEDLING_SERVICE_KEY` | empty | Bearer key (32+ characters) for `/api/v1/jobs/:jobId/invites`, which lets another system invite a candidate to a job and read the result. Empty turns the routes off. |
 | `SEEDLING_MONTHLY_BUDGET_USD` | `200` | Monthly AI spend the panel tracks your total against. |
 
 ### Accounts and sign-in
