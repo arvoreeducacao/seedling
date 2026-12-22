@@ -2,11 +2,14 @@
 
 **Coding interviews for people who build with AI agents.**
 
+> [!NOTE]
+> Seedling is no longer maintained and this repository is archived. The code stays available under Apache 2.0: you can fork it, but it will not get new features, bug fixes or security updates. If you run it, keep its dependencies up to date in your own copy.
+
 Seedling gives each candidate a real sandbox with Claude Code, an editor, a terminal and a browser, and gives the interviewers a live view of everything they do with it. The AI key never leaves your server, every request is metered against a per-candidate budget, and access shuts off by itself when the time is up.
 
 ![The candidate workspace: Claude Code in the terminal, the brief beside it](docs/screenshots/workspace.png)
 
-Seedling is built and used by [Árvore](https://github.com/arvoreeducacao) to hire engineers. It is licensed under Apache 2.0.
+Seedling was built by [Árvore](https://github.com/arvoreeducacao) to hire engineers. It is licensed under Apache 2.0.
 
 ## Why
 
@@ -304,7 +307,7 @@ Adding a language, or new text in an existing one, happens in `src/lib/i18n/`. E
 
 ## Contributing
 
-Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, and report security problems privately as described in [SECURITY.md](SECURITY.md). This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
+This repository no longer takes issues or pull requests. The project followed the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
 ## License
 
